@@ -30,33 +30,34 @@
 
 #### 使用你自己的图像
 
-The image printed depends on `image.c` which is generated with `png2c.py` which takes a 320x180 .png image. `png2c.py` will pack the image to a linear 5bpp array. 
+绘制的图像数据存储在`image.c`中，你可以使用`png2c.py`生成此文件。你需要准备一张320x180尺寸的.png图像，`png2c.py`会将图像转换为5bpp的一维数组.
 
-`png2c.py` support different processing method, examples are shown bellow:
+`png2c.py` 支持不同种处理模式，例子如下:
 
-| Method     | Result                                                       | Arguments      | Description                                                  |
-| ---------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------------------ |
-| Origin     | ![origin](https://github.com/HFO4/SMM2-Printer/raw/master/examples/example.png) | None           | Original image                                               |
-| Dither     | ![dither](https://github.com/HFO4/SMM2-Printer/raw/master/examples/colored_example.png) | None (Default) | The best way to restore origin image, drawing takes a long time. (Usually hours) |
-| Average    | ![average](https://github.com/HFO4/SMM2-Printer/raw/master/examples/average_example.png) | `-a`           | The restore effect is poor and the drawing time is shorter. Suitable for vector pictures / anime. |
-| Monochrome | ![mono](https://github.com/HFO4/SMM2-Printer/raw/master/examples/mono_example.png) | `-m`           | The fasted way to draw, only three color was used.           |
+| 模式   | 结果                                                       | 参数      | 描述                                |
+| -------- | ------------------------------------------------------------ | -------------- | ------------------------------------------ |
+| 原始图像 | ![origin](https://github.com/HFO4/SMM2-Printer/raw/master/examples/example.png) | 无             | 原始图像                                   |
+| 抖动     | ![dither](https://github.com/HFO4/SMM2-Printer/raw/master/examples/colored_example.png) | 无（默认模式） | 还原度最佳，绘制花费时间最长（通常数小时） |
+| 平均     | ![average](https://github.com/HFO4/SMM2-Printer/raw/master/examples/average_example.png) | `-a`           | 还原度一般，但适合二次元矢量图，绘制时间   |
+| 黑白     | ![mono](https://github.com/HFO4/SMM2-Printer/raw/master/examples/mono_example.png) | `-m`           | 绘制最快，只使用三种颜色                   |
 
-In order to run `png2c.py`, you need to [install Python](https://www.python.org/downloads/) (I use Python 2.7). Also, you need to have the [Python Imaging Library](https://pillow.readthedocs.io/en/3.0.0/installation.html) installed ([install pip](https://pip.pypa.io/en/stable/installing/#do-i-need-to-install-pip) if you need to).
-Using the supplied sample image, example.png:
+ 你需要 [安装 Python](https://www.python.org/downloads/) 以运行`png2c.py`. 同时，你也需要安装 [Python Imaging Library](https://pillow.readthedocs.io/en/3.0.0/installation.html).
+
+使用示例图像, example.png:
 
 ```
 $ python png2c.py example.png
 ```
 
-Substitute your own .png image to generate the `image.c` file necessary to print. Just make sure your image is in the `Switch-Fightstick` directory.
+你可以替换你自己的.png 图像并生成 `image.c` 文件以用于绘制. 
 
-To generate an monochrome of the image:
+生成黑白模式的图像数据:
 
 ```
 $ python png2c.py -m example.png
 ```
 
-To preview output, simply add `-p` argument:
+要预览结果，只需要添加`-p`参数：
 
 ```
 $ python png2c.py -p example.png
